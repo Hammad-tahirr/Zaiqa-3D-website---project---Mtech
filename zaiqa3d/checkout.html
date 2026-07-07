@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Zaiqa3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+      Zaiqa<sup>3D</sup>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="menu.html#combo" class="nav-link">Combos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="cart-badge cart-badge--hidden" id="cartBadgeHeader">0</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-banner">
+    <div class="container">
+      <div class="eyebrow">Step 3 of 3</div>
+      <h1>Checkout</h1>
+      <p>A few details and your plate is on its way.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+
+      <div id="checkoutEmptyState" class="cart-empty" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h2>Your cart is empty</h2>
+        <p>Add a dish before heading to checkout.</p>
+        <a href="menu.html" class="btn btn--primary">Browse the Menu</a>
+      </div>
+
+      <div id="checkoutFormWrap" class="checkout-layout">
+        <div>
+          <form id="checkoutForm" novalidate>
+            <div class="form-card">
+              <h3>Delivery Details</h3>
+              <div class="form-grid form-grid--2">
+                <div class="field" data-field="fullName">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName" placeholder="Your name" />
+                  <div class="field-error">Please enter your full name.</div>
+                </div>
+                <div class="field" data-field="phone">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" placeholder="03xx xxxxxxx" />
+                  <div class="field-error">Please enter a valid phone number.</div>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field" data-field="address">
+                  <label for="address">Delivery Address</label>
+                  <textarea id="address" rows="2" placeholder="House #, street, sector, landmark…"></textarea>
+                  <div class="field-error">Please enter your delivery address.</div>
+                </div>
+              </div>
+              <div class="form-grid form-grid--2" style="margin-top:16px">
+                <div class="field">
+                  <label for="city">City</label>
+                  <select id="city">
+                    <option>Islamabad</option>
+                    <option>Rawalpindi</option>
+                    <option>Lahore</option>
+                    <option>Karachi</option>
+                    <option>Peshawar</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="notes">Delivery Notes (optional)</label>
+                  <input type="text" id="notes" placeholder="e.g. Ring the bell twice" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card" style="margin-top:24px">
+              <h3>Payment Method</h3>
+              <div class="pay-options" id="payOptions">
+                <label class="pay-option is-active">
+                  <input type="radio" name="payment" value="cod" checked />
+                  Cash on Delivery
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="card" />
+                  Card on Delivery (POS)
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block" style="margin-top:24px">Place Order</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+            <div id="checkoutItems"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">Rs. 0</span></div>
+            <div class="summary-row"><span>Delivery Fee</span><span id="coDelivery">Rs. 0</span></div>
+            <div class="summary-row summary-row--total"><span>Total</span><span id="coTotal">Rs. 0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="orderSuccessWrap" style="display:none;max-width:600px;margin:0 auto">
+        <div class="summary-card">
+          <div class="success-panel">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Order Placed!</h2>
+            <p class="order-id" id="orderIdDisplay">#ZQ-000000</p>
+            <p style="color:var(--cream-dim);margin-top:6px">We're already firing up the tandoor. Track it live below.</p>
+          </div>
+          <div class="order-stepper" id="orderStepper" style="margin-top:10px"></div>
+          <a href="index.html" class="btn btn--outline btn--block" style="margin-top:28px">Back to Home</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+      <span>© 2026 Zaiqa3D. All rights reserved.</span>
+      <span>Every plate rendered live with Three.js.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

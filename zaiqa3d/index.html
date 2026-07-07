@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zaiqa3D — Gourmet Dishes, Plated in 3D</title>
+<meta name="description" content="Preview every dish in interactive 3D before you order. Authentic Pakistani & continental food delivered hot across Islamabad." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+      Zaiqa<sup>3D</sup>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="nav-link is-active">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="menu.html#combo" class="nav-link">Combos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="cart-badge cart-badge--hidden" id="cartBadgeHeader">0</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">Islamabad's 3D Gourmet Kitchen</div>
+        <h1>Gourmet dishes,<br>plated in <em>three dimensions</em>.</h1>
+        <p>Rotate every dish before you order. Real desi flavour, real spice control, real ingredients — cooked fresh and delivered hot to your door.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn--primary">Explore the Menu</a>
+          <a href="menu.html#combo" class="btn btn--outline">Build a Combo</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>22+</strong><span>Signature Dishes</span></div>
+          <div><strong>4.8★</strong><span>Average Rating</span></div>
+          <div><strong>30 min</strong><span>Average Delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-stage__glow"></div>
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-stage__tag">Drag on the dish page to rotate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-card" data-reveal>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6m0 0c-4 0-6 2.5-6 6.5C6 19 8.5 21 12 21s6-2 6-5.5C18 11.5 16 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>See it before you order</h3>
+          <p>Every plate rotates in live 3D on the menu — no guessing what lands at your door.</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12c2-5 6-8 8-8s6 3 8 8c-2 5-6 8-8 8s-6-3-8-8Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Cooked fresh, not stocked</h3>
+          <p>Every order starts when you place it — real ingredients, no reheated shortcuts.</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17V9l8-5 8 5v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Straight to your door</h3>
+          <p>Track your order live, from the tandoor to your table, across Islamabad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POPULAR DISHES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Fan Favourites</div>
+        <h2>Dishes people keep coming back for</h2>
+        <p>A taste of the full menu — tap any plate to rotate it, customize it and add it to your cart.</p>
+      </div>
+      <div class="dish-grid" id="popularDishGrid"></div>
+      <div class="text-center mt-40">
+        <a href="menu.html" class="btn btn--outline">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head section-head--center" style="margin-left:auto;margin-right:auto">
+        <div class="eyebrow">From Screen to Table</div>
+        <h2>Three steps, start to finish</h2>
+      </div>
+      <div class="steps-row">
+        <div class="step-card" data-reveal>
+          <div class="num">01</div>
+          <h3>Pick & customize</h3>
+          <p>Rotate the dish, toggle ingredients, set your spice level and build your plate exactly how you like it.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <div class="num">02</div>
+          <h3>We cook it fresh</h3>
+          <p>Your order goes straight to the kitchen — nothing is pre-made or sitting around waiting.</p>
+        </div>
+        <div class="step-card" data-reveal>
+          <div class="num">03</div>
+          <h3>Track & enjoy</h3>
+          <p>Watch your order move through every stage live, right up to the knock on your door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What People Say</div>
+        <h2>Trusted by hungry regulars</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card" data-reveal>
+          <p style="color:var(--cream-dim);font-style:italic">"I could actually see the karahi rotate before ordering — and it showed up looking exactly like that. First delivery app that hasn't lied to me."</p>
+          <p style="margin-top:16px;font-weight:700;color:var(--cream)">Ayesha K. <span style="color:var(--cream-faint);font-weight:500">— Islamabad</span></p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <p style="color:var(--cream-dim);font-style:italic">"The spice slider is such a small thing but it means my nihari finally arrives exactly as hot as I want it, every time."</p>
+          <p style="margin-top:16px;font-weight:700;color:var(--cream)">Bilal S. <span style="color:var(--cream-faint);font-weight:500">— Rawalpindi</span></p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <p style="color:var(--cream-dim);font-style:italic">"Built my own combo in under a minute and saved money doing it. The live order tracker is a nice touch too."</p>
+          <p style="margin-top:16px;font-weight:700;color:var(--cream)">Sana M. <span style="color:var(--cream-faint);font-weight:500">— Islamabad</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="combo-panel text-center">
+        <div class="eyebrow" style="justify-content:center">Hungry Yet?</div>
+        <h2 style="font-size:clamp(1.6rem,4vw,2.2rem)">Your plate is one rotation away.</h2>
+        <p style="color:var(--cream-dim);margin-top:12px">Browse the full menu, spin every dish in 3D, and get it delivered hot.</p>
+        <div style="margin-top:26px"><a href="menu.html" class="btn btn--primary">Order Now</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+          Zaiqa<sup>3D</sup>
+        </a>
+        <p>Gourmet Pakistani & continental dishes, previewed in 3D and delivered hot across Islamabad.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3c-2 0-3.5 1.5-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V9.8c0-.5.2-.8.5-.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.4"/><circle cx="16.6" cy="7.4" r="0.9" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18l1-3.5A7 7 0 1 1 10 17l-4 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Full Menu</a>
+        <a href="menu.html#combo">Build a Combo</a>
+        <a href="cart.html">Your Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="menu.html?cat=main">Main Course</a>
+        <a href="menu.html?cat=bbq">BBQ & Grill</a>
+        <a href="menu.html?cat=rice">Rice & Biryani</a>
+        <a href="menu.html?cat=dessert">Desserts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Blue Area, Islamabad</li>
+          <li>+92 300 1234567</li>
+          <li>hello@zaiqa3d.pk</li>
+          <li>Daily · 12pm – 1am</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zaiqa3D. All rights reserved.</span>
+      <span>Every plate rendered live with Three.js.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-dish.js"></script>
+<script src="js/dish-card.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

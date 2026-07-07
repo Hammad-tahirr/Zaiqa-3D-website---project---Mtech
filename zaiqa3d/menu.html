@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Full Menu — Zaiqa3D</title>
+<meta name="description" content="Browse 22 dishes in rotating 3D — desi mains, BBQ, biryani, fast food, desserts and drinks. Filter, search, and build your own combo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+      Zaiqa<sup>3D</sup>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link is-active">Menu</a>
+      <a href="menu.html#combo" class="nav-link">Combos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="cart-badge cart-badge--hidden" id="cartBadgeHeader">0</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-banner">
+    <div class="container">
+      <div class="eyebrow">22 Dishes · All In 3D</div>
+      <h1>The Full Menu</h1>
+      <p>Every dish rotates right on the card. Tap one to customize ingredients, spice level and add it to your cart.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-scroll" id="categoryChips"></div>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search dishes — biryani, karahi, pizza…" />
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="dish-grid" id="menuGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.4"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        <p>No dishes match that search. Try a different name or category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMBO BUILDER ============ -->
+  <section class="section" id="combo" style="padding-top:0">
+    <div class="container">
+      <div class="combo-panel">
+        <div class="eyebrow">Bonus · Build Your Own</div>
+        <h2 style="font-size:clamp(1.5rem,4vw,2rem)">Build your own combo & save 15%</h2>
+        <p style="color:var(--cream-dim);margin-top:10px">Pick a main, a side and a drink — we'll bundle them at a discount and add it to your cart as one order.</p>
+
+        <div class="combo-grid">
+          <div class="combo-field">
+            <label>Main Dish</label>
+            <select id="comboMain"></select>
+          </div>
+          <div class="combo-field">
+            <label>Side</label>
+            <select id="comboSide"></select>
+          </div>
+          <div class="combo-field">
+            <label>Drink</label>
+            <select id="comboDrink"></select>
+          </div>
+        </div>
+
+        <div class="combo-summary">
+          <div class="price">
+            <small id="comboOriginal">Rs. 0</small>
+            <span id="comboFinal">Rs. 0</span>
+          </div>
+          <button class="btn btn--gold" id="addComboBtn">Add Combo to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+          Zaiqa<sup>3D</sup>
+        </a>
+        <p>Gourmet Pakistani & continental dishes, previewed in 3D and delivered hot across Islamabad.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3c-2 0-3.5 1.5-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V9.8c0-.5.2-.8.5-.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.4"/><circle cx="16.6" cy="7.4" r="0.9" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18l1-3.5A7 7 0 1 1 10 17l-4 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Full Menu</a>
+        <a href="menu.html#combo">Build a Combo</a>
+        <a href="cart.html">Your Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="menu.html?cat=main">Main Course</a>
+        <a href="menu.html?cat=bbq">BBQ & Grill</a>
+        <a href="menu.html?cat=rice">Rice & Biryani</a>
+        <a href="menu.html?cat=dessert">Desserts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Blue Area, Islamabad</li>
+          <li>+92 300 1234567</li>
+          <li>hello@zaiqa3d.pk</li>
+          <li>Daily · 12pm – 1am</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zaiqa3D. All rights reserved.</span>
+      <span>Every plate rendered live with Three.js.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-dish.js"></script>
+<script src="js/dish-card.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

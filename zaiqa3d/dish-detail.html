@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="pageTitle">Dish — Zaiqa3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+      Zaiqa<sup>3D</sup>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link is-active">Menu</a>
+      <a href="menu.html#combo" class="nav-link">Combos</a>
+    </nav>
+    <div class="header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="cart-badge cart-badge--hidden" id="cartBadgeHeader">0</span>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="detail-layout">
+
+        <div class="detail-stage">
+          <div class="detail-stage__frame">
+            <canvas id="detailCanvas"></canvas>
+            <div class="detail-stage__hint">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 9V6a4 4 0 0 1 8 0v3M6 12h12l-1 8H7l-1-8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              Drag to rotate the plate
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-info">
+          <p class="crumb"><a href="index.html">Home</a> / <a href="menu.html">Menu</a> / <span id="crumbName">Dish</span></p>
+          <h1 id="dishName">Dish name</h1>
+          <div class="detail-rating">
+            <span class="stars" id="dishStars">★ 4.8</span>
+            <span>·</span>
+            <span id="dishPrepTime">30 min</span>
+            <span>·</span>
+            <span id="dishVegTag">Non-Veg</span>
+          </div>
+          <p class="long-desc" id="dishLongDesc">Description loading…</p>
+          <div class="core-ingredients" id="coreIngredients"></div>
+          <div class="detail-price" id="basePriceDisplay">Rs. 0</div>
+
+          <div class="detail-block" id="spiceBlock">
+            <h3>Spice Level</h3>
+            <div class="spice-slider-wrap">
+              <input type="range" min="0" max="5" step="1" id="spiceSlider" />
+              <span class="spice-label" id="spiceLabel"><span class="spice-emoji">🌶️</span>Medium</span>
+            </div>
+          </div>
+
+          <div class="detail-block" id="addonBlock">
+            <h3>Customize your order</h3>
+            <div class="addon-list" id="addonList"></div>
+          </div>
+
+          <div class="detail-block" style="border-top:none;padding-top:0">
+            <h3>Quantity</h3>
+            <div class="qty-stepper">
+              <button id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <span id="qtyValue">1</span>
+              <button id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="detail-sticky-bar">
+            <div class="live-total">
+              <small>Total</small>
+              <span id="liveTotal">Rs. 0</span>
+            </div>
+            <button class="btn btn--primary" id="addToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Pairs Well With</div>
+        <h2>You might also like</h2>
+      </div>
+      <div class="dish-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" style="color:var(--gold)"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.6"/></svg>
+          Zaiqa<sup>3D</sup>
+        </a>
+        <p>Gourmet Pakistani & continental dishes, previewed in 3D and delivered hot across Islamabad.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Full Menu</a>
+        <a href="cart.html">Your Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="menu.html?cat=main">Main Course</a>
+        <a href="menu.html?cat=bbq">BBQ & Grill</a>
+        <a href="menu.html?cat=dessert">Desserts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Blue Area, Islamabad</li>
+          <li>+92 300 1234567</li>
+          <li>Daily · 12pm – 1am</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Zaiqa3D. All rights reserved.</span>
+      <span>Every plate rendered live with Three.js.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-dish.js"></script>
+<script src="js/dish-card.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>
